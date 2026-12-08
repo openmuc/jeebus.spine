@@ -15,6 +15,7 @@ import org.openmuc.jeebus.spine.xsd.v1.ScaledNumberType;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.math.RoundingMode;
+import java.text.DecimalFormat;
 
 import static java.util.Objects.requireNonNullElse;
 
@@ -25,6 +26,8 @@ import static java.util.Objects.requireNonNullElse;
  * The numeric value is always calculated like this: {@code number * 10 ^ scale}
  */
 public class ScaledNumberWrapper extends ScaledNumberType implements Comparable<ScaledNumberType> {
+
+    public static final String FORMAT = "#.##";
 
     /**
      * Creates a new wrapper instance assuming a default scale of {@code 0}.
@@ -153,9 +156,21 @@ public class ScaledNumberWrapper extends ScaledNumberType implements Comparable<
     /**
      * simply calls {@link BigDecimal#toEngineeringString()}
      */
+    public String toEngineeringString() {
+        return toBigDecimal().toEngineeringString();
+    }
+
+    public String toKiloString() {
+        // DecimalFormat instances are not thread-safe, so we create new ones
+        return new DecimalFormat(FORMAT)
+            .format(toDouble() / 1000);
+    }
+
     @Override
     public String toString() {
-        return toBigDecimal().toEngineeringString();
+        // DecimalFormat instances are not thread-safe, so we create new ones
+        return new DecimalFormat(FORMAT)
+            .format(toDouble());
     }
 
     /**

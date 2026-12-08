@@ -93,8 +93,20 @@ class ScaledNumberWrapperTest {
     @Test
     public void testToString() {
         assertThat(
+            new ScaledNumberWrapper(1.5),
+            hasToString("1.5")
+        );
+        assertThat(
+            new ScaledNumberWrapper(15555, -4),
+            hasToString("1.56")
+        );
+        assertThat(
             new ScaledNumberWrapper(1, 2),
             hasToString("100")
+        );
+        assertThat(
+            new ScaledNumberWrapper(1500).toKiloString(),
+            is("1.5")
         );
         assertThat(
             new ScaledNumberWrapper(1, 2).toXsdType(),
