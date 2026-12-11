@@ -162,8 +162,11 @@ public class ScaledNumberWrapper extends ScaledNumberType implements Comparable<
 
     public String toKiloString() {
         // DecimalFormat instances are not thread-safe, so we create new ones
-        return new DecimalFormat(FORMAT)
-            .format(toDouble() / 1000);
+        double result = toDouble();
+        return result >= 1000
+            ? new DecimalFormat(FORMAT)
+                .format(result / 1000) + " k"
+            : toString();
     }
 
     @Override

@@ -106,7 +106,7 @@ class ScaledNumberWrapperTest {
         );
         assertThat(
             new ScaledNumberWrapper(1500).toKiloString(),
-            is("1.5")
+            is("1.5 k")
         );
         assertThat(
             new ScaledNumberWrapper(1, 2).toXsdType(),
