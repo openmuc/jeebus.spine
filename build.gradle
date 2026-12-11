@@ -106,11 +106,11 @@ subprojects {
 
     dependencies {
         // https://central.sonatype.com/artifact/org.openmuc.jeebus/ship
-        implementation 'org.openmuc.jeebus:ship:3.2.2-SNAPSHOT'
+        implementation 'org.openmuc.jeebus:ship:3.3.1'
         // implementation name: 'ship-2.2.0-SNAPSHOT'
 
         // https://mvnrepository.com/artifact/com.fasterxml.jackson/jackson-bom
-        implementation platform("com.fasterxml.jackson:jackson-bom:2.22.2")
+        implementation platform("com.fasterxml.jackson:jackson-bom:2.23.0")
         // https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-databind
         implementation "com.fasterxml.jackson.core:jackson-databind"
         // https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-annotations
@@ -122,13 +122,13 @@ subprojects {
         implementation "com.fasterxml.jackson.module:jackson-module-jakarta-xmlbind-annotations"
 
         // https://mvnrepository.com/artifact/jakarta.xml.bind/jakarta.xml.bind-api
-        implementation 'jakarta.xml.bind:jakarta.xml.bind-api:4.0.5'
+        implementation 'jakarta.xml.bind:jakarta.xml.bind-api:4.0.6'
 
         // https://mvnrepository.com/artifact/org.jvnet.jaxb/jaxb-plugins-runtime
         implementation 'org.jvnet.jaxb:jaxb-plugins-runtime:4.0.16'
 
         // https://mvnrepository.com/artifact/org.slf4j/slf4j-api
-        implementation 'org.slf4j:slf4j-api:2.0.18'
+        implementation 'org.slf4j:slf4j-api:2.0.20'
 
 
         // https://mvnrepository.com/artifact/org.junit.jupiter/junit-jupiter-api

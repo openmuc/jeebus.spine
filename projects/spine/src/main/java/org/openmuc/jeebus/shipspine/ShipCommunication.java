@@ -35,18 +35,20 @@ import java.util.function.Function;
 import static org.openmuc.jeebus.ship.api.DisconnectReason.ERROR;
 import static org.openmuc.jeebus.ship.util.ShipUtilities.beautify;
 import static org.openmuc.jeebus.ship.util.ShipUtilities.safelyParseSocketAddress;
+import static org.openmuc.jeebus.shipspine.ShipCommunication.ConnectClientsTo.*;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
-import static org.openmuc.jeebus.shipspine.ShipCommunication.ConnectClientsTo.ALL;
-import static org.openmuc.jeebus.shipspine.ShipCommunication.ConnectClientsTo.TRUSTED;
-
 public class ShipCommunication extends Communication {
     /**
     * Client connection behavior when a remote SHIP service is discovered
+     * @deprecated and scheduled for removal in v5.0.0. Automatic (re)connection
+     *  is part since jEEBus.SHIP v3.3.0.
     */
+    @Deprecated(forRemoval = true,since = "4.2.1")
     public enum ConnectClientsTo {
         /**
          * Do not connect to any SHIP server
@@ -73,7 +75,7 @@ public class ShipCommunication extends Communication {
         = new ConcurrentSkipListMap<>();
 
     private boolean connected;
-    private ConnectClientsTo connectClientsTo = ALL;
+    private ConnectClientsTo connectClientsTo = NONE;
 
     public ShipCommunication(ShipConfig shipConfig) {
         this.shipConfig = shipConfig;
@@ -226,7 +228,11 @@ public class ShipCommunication extends Communication {
      * @param connectClientsTo
      *     determines which remote SHIP servers to connect SHIP clients to
      * @return the updated {@link ShipCommunication}
+     * @deprecated and scheduled for removal in v5.0.0. Automatic (re)connection
+     *  is part since jEEBus.SHIP v3.3.0. Setting this to anything other than
+     *  {@code NONE} can lead to double connections.
      */
+    @Deprecated(forRemoval = true,since = "4.2.1")
     public ShipCommunication withConnectClientsTo(ConnectClientsTo connectClientsTo) {
         this.connectClientsTo = connectClientsTo;
         return this;

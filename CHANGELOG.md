@@ -2,11 +2,19 @@
 
 ## [4.2.1] - 
 
+### Changed
+
+- update jEEBus.SHIP dependency to 3.3.1
+  - set `ShipCommunication#connectClientsTo` to NONE to avoid double connections
+  - add deprecations for migrating SHIP client management from the `shipspine`
+    package to SHIP
+
 ### Fixed
 
 - stop reqiring the `ServerFeatureType` field at Binding or Subscription request
   calls as these are optional according to the specification
 - properly shut down `Executors` and `Futures` to resolve resource leaks
+- update third party dependency versions
 
 ## [4.2.0] - 2026-09-21
 

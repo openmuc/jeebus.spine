@@ -10,6 +10,7 @@
 
 package org.openmuc.jeebus.spine.demo;
 
+import org.openmuc.jeebus.ship.api.AutoConnectPolicy;
 import org.openmuc.jeebus.ship.api.cert.KeyStoreCertificateStorage;
 import org.openmuc.jeebus.ship.api.ShipConfig;
 import org.openmuc.jeebus.shipspine.ShipCommunication;
@@ -17,7 +18,7 @@ import org.openmuc.jeebus.spine.api.Device;
 import org.openmuc.jeebus.spine.xsd.v1.DeviceTypeEnumType;
 import org.openmuc.jeebus.spine.xsd.v1.EntityTypeEnumType;
 
-import static org.openmuc.jeebus.shipspine.ShipCommunication.ConnectClientsTo.TRUSTED;
+import static org.openmuc.jeebus.ship.api.AutoConnectPolicy.TRUSTED;
 
 public class MinimalExampleDevice {
     public static void main(String[] args) {
@@ -32,13 +33,14 @@ public class MinimalExampleDevice {
             .withTrustedSkis(
                 // Here you can pre-trust remote SHIP devices per SKIs
             )
+            .withAutoConnectPolicy(
+                TRUSTED // Configure which SHIP devices to connect to (ALL, TRUSTED, NONE)
+            )
             .build();
 
         // Create a new SHIP communication
         ShipCommunication shipCommunication = new ShipCommunication(
             shipConfig
-        ).withConnectClientsTo(
-            TRUSTED // Configure which SHIP devices to connect to (ALL, TRUSTED, NONE)
         );
 
         // Create a new SPINE device using the builder class

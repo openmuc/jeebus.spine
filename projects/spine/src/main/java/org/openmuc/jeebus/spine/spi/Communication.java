@@ -42,10 +42,11 @@ public abstract class Communication {
      *     the address used in the communication protocol, i.e. not the SPINE device
      *     address. Must be a valid String representation of a SocketAddress
      * @return a connection to the requested device
-     * @deprecated since 4.1.0. Please use
-     * {@link Communication#openConnection(String)} instead
+     * @deprecated and scheduled for removal in v5.0.0. Automatic (re)connection
+     *  is part since jEEBus.SHIP v3.3.0. Please trust or distrust peer devices by
+     *  their SKI and let SHIP manage the connections.
      */
-    @Deprecated(since = "4.1.0")
+    @Deprecated(forRemoval = true,since = "4.1.0")
     public abstract SpineConnection open(String address);
 
     /**
@@ -55,7 +56,11 @@ public abstract class Communication {
      * @return a CompletableFuture that completes with an Interface to represent this
      * particular connection to another SPINE device, or fails if the connection
      * attempt was unsuccessful
+     * @deprecated and scheduled for removal in v5.0.0. Automatic (re)connection
+     *  is part since jEEBus.SHIP v3.3.0. Please trust or distrust peer devices by
+     *  their SKI and let SHIP manage the connections.
      */
+    @Deprecated(forRemoval = true,since = "4.2.1")
     public abstract CompletableFuture<? extends SpineConnection> openConnection(
         String communicationAddress
     );
