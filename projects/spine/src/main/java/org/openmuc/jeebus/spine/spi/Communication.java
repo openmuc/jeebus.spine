@@ -60,7 +60,7 @@ public abstract class Communication {
      *  is part since jEEBus.SHIP v3.3.0. Please trust or distrust peer devices by
      *  their SKI and let SHIP manage the connections.
      */
-    @Deprecated(forRemoval = true,since = "4.2.1")
+    @Deprecated(forRemoval = true,since = "4.3.0")
     public abstract CompletableFuture<? extends SpineConnection> openConnection(
         String communicationAddress
     );

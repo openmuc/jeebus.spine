@@ -106,11 +106,11 @@ subprojects {
 
     dependencies {
         // https://central.sonatype.com/artifact/org.openmuc.jeebus/ship
-        implementation 'org.openmuc.jeebus:ship:3.3.1'
+        implementation 'org.openmuc.jeebus:ship:3.4.0'
         // implementation name: 'ship-2.2.0-SNAPSHOT'
 
         // https://mvnrepository.com/artifact/com.fasterxml.jackson/jackson-bom
-        implementation platform("com.fasterxml.jackson:jackson-bom:2.23.0")
+        implementation platform("com.fasterxml.jackson:jackson-bom:2.23.1")
         // https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-databind
         implementation "com.fasterxml.jackson.core:jackson-databind"
         // https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-annotations

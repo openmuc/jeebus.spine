@@ -1,13 +1,15 @@
 # Changelog
 
-## [4.2.1] - 
+## [4.3.0] - 2026-12-21
 
 ### Changed
 
-- update jEEBus.SHIP dependency to 3.3.1
+- update jEEBus.SHIP dependency to 3.4.0
   - set `ShipCommunication#connectClientsTo` to NONE to avoid double connections
   - add deprecations for migrating SHIP client management from the `shipspine`
     package to SHIP
+  - implement `org.openmuc.jeebus.ship.api.ConnectionHandler#onConnect` instead of
+  `clientConnected` so the SPINE discovery of newly connected devices starts reliably
 
 ### Fixed
 

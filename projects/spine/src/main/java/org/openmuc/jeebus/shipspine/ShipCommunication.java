@@ -48,7 +48,7 @@ public class ShipCommunication extends Communication {
      * @deprecated and scheduled for removal in v5.0.0. Automatic (re)connection
      *  is part since jEEBus.SHIP v3.3.0.
     */
-    @Deprecated(forRemoval = true,since = "4.2.1")
+    @Deprecated(forRemoval = true,since = "4.3.0")
     public enum ConnectClientsTo {
         /**
          * Do not connect to any SHIP server
@@ -232,7 +232,7 @@ public class ShipCommunication extends Communication {
      *  is part since jEEBus.SHIP v3.3.0. Setting this to anything other than
      *  {@code NONE} can lead to double connections.
      */
-    @Deprecated(forRemoval = true,since = "4.2.1")
+    @Deprecated(forRemoval = true,since = "4.3.0")
     public ShipCommunication withConnectClientsTo(ConnectClientsTo connectClientsTo) {
         this.connectClientsTo = connectClientsTo;
         return this;
@@ -332,12 +332,12 @@ public class ShipCommunication extends Communication {
         }
 
         @Override
-        public void clientConnected(final ShipConnectionInterface connection) {
+        public void onConnect(final ShipConnectionInterface newConnection) {
             device
                 .getConnectionHandler()
-                .registerConnection(new ShipSpineConnection(connection));
+                .registerConnection(new ShipSpineConnection(newConnection));
 
-            addDevice(connection.getRemoteId());
+            addDevice(newConnection.getRemoteId());
         }
     }
 }

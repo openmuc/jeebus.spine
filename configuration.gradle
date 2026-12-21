@@ -11,7 +11,7 @@
 project.ext {
 
     cfgProjectGroup = "org.openmuc.jeebus"
-    cfgVersion = "4.2.1-SNAPSHOT"
+    cfgVersion = "4.3.0"
 
     // Release settings
 
